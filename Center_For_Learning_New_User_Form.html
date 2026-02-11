@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Center for Learning — New User Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f2f5;
+    --surface: #ffffff;
+    --surface2: #f8f9fb;
+    --border: #e2e5ea;
+    --border-focus: #0078d4;
+    --text: #1a1d23;
+    --text-secondary: #5c6370;
+    --text-muted: #9aa0ab;
+    --accent: #0078d4;
+    --accent-light: #e8f3fc;
+    --accent2: #00b294;
+    --required: #c0392b;
+    --erp-color: #7c3aed;
+    --erp-light: #f3effe;
+    --id-color: #0078d4;
+    --id-light: #e8f3fc;
+    --shadow-card: 0 2px 8px rgba(0,120,212,0.08), 0 8px 32px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(0,120,212,0.08) 0%, transparent 70%);
+    min-height: 100vh;
+    color: var(--text);
+    padding: 0 0 60px 0;
+  }
+
+  /* ── Header ── */
+  .form-header {
+    background: linear-gradient(135deg, #003d73 0%, #0078d4 60%, #00b294 100%);
+    padding: 40px 0 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-header::before {
+    content:'';position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .form-header .logo-row { display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px; }
+  .form-header .logo-icon { width:48px;height:48px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px; }
+  .form-header h1 { color:#fff;font-size:1.85rem;font-weight:700;letter-spacing:-0.02em;position:relative; }
+  .form-header .subtitle { color:rgba(255,255,255,0.75);font-size:0.88rem;margin-top:6px;position:relative; }
+  .header-badge { display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.9);font-size:0.75rem;font-weight:500;padding:4px 12px;border-radius:20px;margin-top:14px;position:relative; }
+
+  /* ── Layout ── */
+  .form-container { max-width:760px;margin:0 auto;padding:0 20px; }
+
+  /* ── Progress ── */
+  .progress-bar-wrap { background:var(--surface);border-radius:0 0 12px 12px;padding:14px 24px 16px;box-shadow:0 4px 12px rgba(0,0,0,0.06);margin-bottom:28px;display:flex;align-items:center;gap:12px; }
+  .progress-steps { display:flex;gap:6px;flex:1; }
+  .progress-step { height:5px;border-radius:3px;flex:1;background:#e2e5ea;transition:background 0.4s; }
+  .progress-step.active { background:var(--accent); }
+  .progress-step.done { background:var(--accent2); }
+  .progress-label { font-size:0.75rem;color:var(--text-muted);font-weight:500;white-space:nowrap; }
+
+  /* ── System Selector ── */
+  .system-selector-card {
+    background:var(--surface);border-radius:14px;box-shadow:var(--shadow-card);border:1px solid var(--border);
+    margin-bottom:20px;overflow:hidden;animation:fadeUp 0.3s ease both;
+  }
+  .system-selector-body { padding:24px 26px; }
+  .system-selector-body > label { font-size:0.97rem;font-weight:700;color:var(--text);display:block;margin-bottom:6px; }
+  .system-selector-body .hint { font-size:0.78rem;color:var(--text-muted);margin-bottom:16px; }
+  .system-btns { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+  .system-btn {
+    padding:18px 16px;border:2px solid var(--border);border-radius:12px;cursor:pointer;
+    background:var(--surface2);transition:all 0.2s;text-align:left;font-family:'Sora',sans-serif;
+    display:flex;align-items:center;gap:14px;
+  }
+  .system-btn:hover { border-color:var(--accent);background:var(--accent-light); }
+  .system-btn.selected-id { border-color:var(--id-color);background:var(--id-light);box-shadow:0 0 0 3px rgba(0,120,212,0.12); }
+  .system-btn.selected-erp { border-color:var(--erp-color);background:var(--erp-light);box-shadow:0 0 0 3px rgba(124,58,237,0.12); }
+  .system-btn .btn-icon { width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0; }
+  .system-btn.selected-id .btn-icon { background:rgba(0,120,212,0.15); }
+  .system-btn.selected-erp .btn-icon { background:rgba(124,58,237,0.15); }
+  .system-btn .btn-icon-default { background:#f0f0f0; }
+  .system-btn .btn-label { font-size:0.97rem;font-weight:600;color:var(--text); }
+  .system-btn .btn-sub { font-size:0.75rem;color:var(--text-muted);margin-top:2px; }
+  .system-btn.selected-id .btn-label { color:var(--id-color); }
+  .system-btn.selected-erp .btn-label { color:var(--erp-color); }
+
+  /* ── Cards ── */
+  .form-card { background:var(--surface);border-radius:14px;box-shadow:var(--shadow-card);border:1px solid var(--border);margin-bottom:20px;overflow:hidden;animation:fadeUp 0.4s ease both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+  .form-card:nth-child(2){animation-delay:0.05s}.form-card:nth-child(3){animation-delay:0.1s}.form-card:nth-child(4){animation-delay:0.15s}.form-card:nth-child(5){animation-delay:0.2s}.form-card:nth-child(6){animation-delay:0.25s}
+
+  .section-header { padding:18px 26px 16px;border-bottom:1px solid var(--border);background:#f4f7fb;display:flex;align-items:center;gap:12px; }
+  .section-icon { width:36px;height:36px;border-radius:9px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0; }
+  .section-icon.erp { background:var(--erp-light); }
+  .section-title { font-size:0.97rem;font-weight:600;color:var(--text);letter-spacing:-0.01em; }
+  .section-desc { font-size:0.78rem;color:var(--text-muted);margin-top:2px; }
+  .section-body { padding:22px 26px 26px; }
+
+  /* ── Grid ── */
+  .grid-2 { display:grid;grid-template-columns:1fr 1fr;gap:18px; }
+  .full { grid-column:1/-1; }
+
+  /* ── Fields ── */
+  .field { display:flex;flex-direction:column;gap:6px; }
+  .field label { font-size:0.82rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:4px; }
+  .req { color:var(--required);font-size:0.85rem; }
+  .field-hint { font-size:0.73rem;color:var(--text-muted);font-weight:400;margin-top:-2px; }
+
+  input[type="text"],input[type="email"],select,textarea {
+    font-family:'Sora',sans-serif;font-size:0.88rem;color:var(--text);
+    background:var(--surface);border:1.5px solid var(--border);border-radius:8px;
+    padding:9px 13px;transition:border-color 0.2s,box-shadow 0.2s;width:100%;outline:none;-webkit-appearance:none;
+  }
+  input:focus,select:focus { border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,120,212,0.12); }
+  input::placeholder { color:var(--text-muted); }
+  select { cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa0ab' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px; }
+
+  /* ── System-conditional sections ── */
+  .id-only, .erp-only { display:none; }
+  .show-id .id-only { display:block; }
+  .show-erp .erp-only { display:block; }
+  .show-id .erp-roles, .show-erp .id-roles { display:none; }
+
+  /* ── Products ── */
+  .checkbox-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;margin-top:2px; }
+  .check-item { display:flex;align-items:center;gap:9px;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.18s;background:var(--surface2); }
+  .check-item:hover { border-color:var(--accent);background:var(--accent-light); }
+  .check-item input[type="checkbox"] { width:16px;height:16px;min-width:16px;accent-color:var(--accent);cursor:pointer;padding:0;border:none;box-shadow:none; }
+  .check-item input:focus { box-shadow:none;border:none; }
+  .check-label { font-size:0.8rem;font-weight:500;color:var(--text);line-height:1.3; }
+  .check-code { font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent);font-weight:500; }
+
+  /* ── Info note ── */
+  .info-note { background:var(--accent-light);border:1px solid rgba(0,120,212,0.2);border-radius:8px;padding:11px 14px;font-size:0.78rem;color:#005a9e;display:flex;align-items:flex-start;gap:8px;margin-top:4px; }
+  .info-note.erp { background:var(--erp-light);border-color:rgba(124,58,237,0.2);color:#5b21b6; }
+  .info-note .icon { flex-shrink:0;font-size:14px;margin-top:1px; }
+
+  /* System badge on section */
+  .sys-badge {
+    display:inline-flex;align-items:center;gap:5px;font-size:0.68rem;font-weight:600;
+    padding:2px 9px;border-radius:12px;margin-left:auto;
+  }
+  .sys-badge.id { background:var(--id-light);color:var(--id-color);border:1px solid rgba(0,120,212,0.2); }
+  .sys-badge.erp { background:var(--erp-light);color:var(--erp-color);border:1px solid rgba(124,58,237,0.2); }
+
+  /* ── Validation ── */
+  input.invalid, select.invalid { border-color:var(--required);box-shadow:0 0 0 3px rgba(192,57,43,0.1); }
+  .error-msg { font-size:0.73rem;color:var(--required);margin-top:2px;display:none; }
+  .error-msg.show { display:block; }
+
+  /* ── Submit ── */
+  .submit-section { background:var(--surface);border-radius:14px;box-shadow:var(--shadow-card);border:1px solid var(--border);padding:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;animation:fadeUp 0.4s 0.35s ease both; }
+  .submit-note { font-size:0.78rem;color:var(--text-muted); }
+  .submit-note strong { color:var(--required); }
+  .btn-submit { font-family:'Sora',sans-serif;font-size:0.9rem;font-weight:600;color:#fff;background:linear-gradient(135deg,#0078d4,#005fa3);border:none;border-radius:9px;padding:12px 34px;cursor:pointer;letter-spacing:0.01em;transition:all 0.2s;box-shadow:0 2px 8px rgba(0,120,212,0.35);display:flex;align-items:center;gap:8px; }
+  .btn-submit:hover { background:linear-gradient(135deg,#006cbd,#004f8a);box-shadow:0 4px 16px rgba(0,120,212,0.45);transform:translateY(-1px); }
+  .btn-submit:active { transform:translateY(0); }
+
+  /* ── Success ── */
+  .success-overlay { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px); }
+  .success-overlay.show { display:flex; }
+  .success-card { background:var(--surface);border-radius:20px;padding:48px 44px;text-align:center;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popIn { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
+  .success-icon { width:72px;height:72px;background:linear-gradient(135deg,#00b294,#009b82);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 20px;box-shadow:0 8px 24px rgba(0,178,148,0.35); }
+  .success-card h2 { font-size:1.4rem;font-weight:700;margin-bottom:10px; }
+  .success-card p { font-size:0.88rem;color:var(--text-secondary);line-height:1.6; }
+  .btn-close { margin-top:24px;font-family:'Sora',sans-serif;font-size:0.88rem;font-weight:600;color:var(--accent);background:var(--accent-light);border:none;border-radius:8px;padding:10px 28px;cursor:pointer;transition:background 0.2s; }
+  .btn-close:hover { background:#d0e8f8; }
+
+  /* ── System prompt overlay ── */
+  .system-required-note { display:none;background:#fff8e1;border:1px solid #f0c040;border-radius:8px;padding:10px 14px;font-size:0.78rem;color:#7a5c00;margin-top:8px; }
+  .system-required-note.show { display:flex;align-items:center;gap:8px; }
+
+  @media(max-width:600px){
+    .grid-2{grid-template-columns:1fr}
+    .system-btns{grid-template-columns:1fr}
+    .form-header h1{font-size:1.4rem}
+    .section-body{padding:18px}
+    .submit-section{flex-direction:column;align-items:stretch}
+    .btn-submit{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="form-header">
+  <div class="logo-row">
+    <div class="logo-icon">🎓</div>
+    <h1>Center for Learning</h1>
+  </div>
+  <div class="subtitle">New User Registration — Please complete all required fields marked with <strong style="color:#7fd6ff">*</strong></div>
+  <div><span class="header-badge">📋 New User Import &nbsp;·&nbsp; v1.2026</span></div>
+</div>
+
+<div class="form-container">
+
+  <!-- Progress -->
+  <div class="progress-bar-wrap">
+    <div class="progress-steps">
+      <div class="progress-step active" id="ps1"></div>
+      <div class="progress-step" id="ps2"></div>
+      <div class="progress-step" id="ps3"></div>
+      <div class="progress-step" id="ps4"></div>
+      <div class="progress-step" id="ps5"></div>
+      <div class="progress-step" id="ps6"></div>
+    </div>
+    <div class="progress-label" id="progress-label">Step 1 of 6</div>
+  </div>
+
+  <form id="mainForm" novalidate>
+
+    <!-- ══ STEP 0: System Selector ══ -->
+    <div class="system-selector-card">
+      <div class="system-selector-body">
+        <label>Which system is this user being registered for? <span class="req">*</span></label>
+        <div class="hint">Your selection will tailor the job roles and products shown below.</div>
+        <div class="system-btns">
+          <button type="button" class="system-btn" id="btn-id" onclick="selectSystem('id')">
+            <div class="btn-icon btn-icon-default" id="icon-id">🏢</div>
+            <div>
+              <div class="btn-label">IntelliDealer</div>
+              <div class="btn-sub">Dealer management platform</div>
+            </div>
+          </button>
+          <button type="button" class="system-btn" id="btn-erp" onclick="selectSystem('erp')">
+            <div class="btn-icon btn-icon-default" id="icon-erp">⚙️</div>
+            <div>
+              <div class="btn-label">ERP (VitalEdge)</div>
+              <div class="btn-sub">Equipment resource planning</div>
+            </div>
+          </button>
+        </div>
+        <div class="system-required-note" id="sys-note">⚠️ Please select a system type to continue.</div>
+        <input type="hidden" id="systemType" name="systemType" value="">
+      </div>
+    </div>
+
+    <!-- ══ SECTION 1: Account Information ══ -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-icon">👤</div>
+        <div>
+          <div class="section-title">Account Information</div>
+          <div class="section-desc">User login credentials and basic identity</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+
+          <div class="field full">
+            <label>Username <span class="req">*</span></label>
+            <div class="field-hint">Same as email address — this is the user's login</div>
+            <input type="email" id="username" name="username" placeholder="user@dealership.com" required>
+            <div class="error-msg" id="err-username">Please enter a valid email address.</div>
+          </div>
+
+          <div class="field">
+            <label>First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" name="firstName" placeholder="Jane" required>
+            <div class="error-msg" id="err-firstName">First name is required.</div>
+          </div>
+          <div class="field">
+            <label>Last Name <span class="req">*</span></label>
+            <input type="text" id="lastName" name="lastName" placeholder="Smith" required>
+            <div class="error-msg" id="err-lastName">Last name is required.</div>
+          </div>
+
+          <div class="field full">
+            <label>Employee Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="user@dealership.com" required>
+            <div class="error-msg" id="err-email">Please enter a valid email address.</div>
+          </div>
+
+          <div class="field full">
+            <label>Manager's Email Address <span class="req">*</span></label>
+            <input type="email" id="managerEmail" name="managerEmail" placeholder="manager@dealership.com" required>
+            <div class="error-msg" id="err-managerEmail">Manager email is required.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION 2: Language & Access ══ -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-icon">🔐</div>
+        <div>
+          <div class="section-title">Language & Access</div>
+          <div class="section-desc">Language preference and system access level</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field">
+            <label>Language <span class="req">*</span></label>
+            <select id="language" name="language" required>
+              <option value="">Select language...</option>
+              <option value="english">English</option>
+              <option value="french">French</option>
+              <option value="french_canadian">French Canadian</option>
+              <option value="spanish">Spanish</option>
+            </select>
+            <div class="error-msg" id="err-language">Please select a language.</div>
+          </div>
+          <div class="field">
+            <label>User Level <span class="req">*</span></label>
+            <select id="level" name="level" required>
+              <option value="">Select level...</option>
+              <option value="User">User</option>
+            </select>
+            <div class="error-msg" id="err-level">Please select a level.</div>
+          </div>
+
+          <div class="field">
+            <label>Branch</label>
+            <div class="field-hint" id="branch-hint-id">Leave blank if not applicable</div>
+            <input type="text" id="branch" name="branch" placeholder="e.g. Leave Blank">
+          </div>
+          <div class="field">
+            <label>Department</label>
+            <select id="department" name="department">
+              <option value="">Select department...</option>
+              <option value="External">External</option>
+              <option value="Internal">Internal</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION 3: Organization Info ══ -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-icon">🏢</div>
+        <div>
+          <div class="section-title">Organization Information</div>
+          <div class="section-desc">Dealership or company details and location</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+
+          <div class="field full">
+            <label>Dealership / Company Name <span class="req">*</span></label>
+            <input type="text" id="dealershipName" name="dealershipName" placeholder="Best Dealership Inc." required>
+            <div class="error-msg" id="err-dealershipName">Dealership name is required.</div>
+          </div>
+
+          <div class="field full">
+            <label>Street Address <span class="req">*</span></label>
+            <input type="text" id="streetAddress" name="streetAddress" placeholder="123 Main Street, City, State, ZIP" required>
+            <div class="error-msg" id="err-streetAddress">Street address is required.</div>
+          </div>
+
+          <div class="field">
+            <label>Country <span class="req">*</span></label>
+            <select id="country" name="country" required>
+              <option value="">Select country...</option>
+              <option>United States</option>
+              <option>Canada</option>
+              <option>Mexico</option>
+              <option>Australia</option>
+              <option>United Kingdom</option>
+              <option>India</option>
+              <option>Japan</option>
+              <option>Argentina</option>
+              <option>Chile</option>
+              <option>Colombia</option>
+              <option>Ecuador</option>
+              <option>Peru</option>
+              <option>Belize</option>
+              <option>Bermuda</option>
+              <option>Curacao</option>
+              <option>Jamaica</option>
+              <option>Netherlands Antilles</option>
+            </select>
+            <div class="error-msg" id="err-country">Please select a country.</div>
+          </div>
+
+          <div class="field">
+            <label>Time Zone <span class="req">*</span></label>
+            <select id="timezone" name="timezone" required>
+              <option value="">Select time zone...</option>
+              <option value="America/New_York">Eastern (America/New_York)</option>
+              <option value="America/Chicago">Central (America/Chicago)</option>
+              <option value="America/Denver">Mountain (America/Denver)</option>
+              <option value="America/Los_Angeles">Pacific (America/Los_Angeles)</option>
+              <option value="America/Anchorage">Alaska (America/Anchorage)</option>
+              <option value="Pacific/Honolulu">Hawaii (Pacific/Honolulu)</option>
+              <option value="America/Toronto">Eastern Canada (America/Toronto)</option>
+              <option value="America/Vancouver">Pacific Canada (America/Vancouver)</option>
+              <option value="Australia/Sydney">AEDT (Australia/Sydney)</option>
+              <option value="Asia/Kolkata">IST (Asia/Kolkata)</option>
+              <option value="Asia/Tokyo">JST (Asia/Tokyo)</option>
+              <option value="Europe/London">GMT (Europe/London)</option>
+            </select>
+            <div class="error-msg" id="err-timezone">Please select a time zone.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION 4: Job Roles — shown dynamically ══ -->
+    <div class="form-card" id="roles-card">
+      <div class="section-header">
+        <div class="section-icon">💼</div>
+        <div>
+          <div class="section-title">Job Roles</div>
+          <div class="section-desc" id="roles-desc">Select a system above to see available roles</div>
+        </div>
+        <span class="sys-badge id" id="roles-badge-id" style="display:none">IntelliDealer</span>
+        <span class="sys-badge erp" id="roles-badge-erp" style="display:none">ERP</span>
+      </div>
+      <div class="section-body">
+
+        <!-- No system selected yet -->
+        <div id="roles-placeholder" style="color:var(--text-muted);font-size:0.85rem;padding:8px 0;">
+          Please select a system type at the top of the form to load the applicable job roles.
+        </div>
+
+        <!-- IntelliDealer Roles -->
+        <div id="id-roles-block" style="display:none">
+          <div class="grid-2">
+            <div class="field full">
+              <label>Primary Job Role <span class="req">*</span></label>
+              <select id="primaryRole_id" name="primaryRole_id">
+                <option value="">Select primary role...</option>
+                <option>Accounts Payable</option>
+                <option>Accounts Receivable</option>
+                <option>Corporate/Group Financial Officer (CFO)</option>
+                <option>Dealer Principal/Owner</option>
+                <option>Fixed Operations Manager/Director</option>
+                <option>General Manager</option>
+                <option>General Sales Manager</option>
+                <option>Human Resources</option>
+                <option>Office/Accounting Manager</option>
+                <option>Parts - Internal Liaison/Back Counter</option>
+                <option>Parts - Retail</option>
+                <option>Parts - Wholesale</option>
+                <option>Parts Cashier</option>
+                <option>Parts Inventory Clerk</option>
+                <option>Parts Manager</option>
+                <option>Payroll Clerk</option>
+                <option>Receptionist</option>
+                <option>Rental Billing</option>
+                <option>Rental Counter Representative</option>
+                <option>Rental Inventory Clerk</option>
+                <option>Rental Manager</option>
+                <option>Rental Reservationist</option>
+                <option>Sales Administrator</option>
+                <option>Sales Consultant</option>
+                <option>Sales Manager - New</option>
+                <option>Service Advisor</option>
+                <option>Service Cashier</option>
+                <option>Service Dispatcher</option>
+                <option>Service Manager</option>
+                <option>Service Technician/Shop Foreman</option>
+                <option>Service/Warranty Administrator</option>
+                <option>System Administrator</option>
+              </select>
+              <div class="error-msg" id="err-primaryRole_id">Primary job role is required.</div>
+            </div>
+            <div class="field" id="id-role2-wrap">
+              <label>Additional Job Role 1</label>
+              <select id="id_role2" name="id_role2"><option value="">None</option><option>Accounts Payable</option><option>Accounts Receivable</option><option>Corporate/Group Financial Officer (CFO)</option><option>Dealer Principal/Owner</option><option>Fixed Operations Manager/Director</option><option>General Manager</option><option>General Sales Manager</option><option>Human Resources</option><option>Office/Accounting Manager</option><option>Parts - Internal Liaison/Back Counter</option><option>Parts - Retail</option><option>Parts - Wholesale</option><option>Parts Cashier</option><option>Parts Inventory Clerk</option><option>Parts Manager</option><option>Payroll Clerk</option><option>Receptionist</option><option>Rental Billing</option><option>Rental Counter Representative</option><option>Rental Inventory Clerk</option><option>Rental Manager</option><option>Rental Reservationist</option><option>Sales Administrator</option><option>Sales Consultant</option><option>Sales Manager - New</option><option>Service Advisor</option><option>Service Cashier</option><option>Service Dispatcher</option><option>Service Manager</option><option>Service Technician/Shop Foreman</option><option>Service/Warranty Administrator</option><option>System Administrator</option></select>
+            </div>
+            <div class="field">
+              <label>Additional Job Role 2</label>
+              <select id="id_role3" name="id_role3"><option value="">None</option><option>Accounts Payable</option><option>Accounts Receivable</option><option>Corporate/Group Financial Officer (CFO)</option><option>Dealer Principal/Owner</option><option>Fixed Operations Manager/Director</option><option>General Manager</option><option>General Sales Manager</option><option>Human Resources</option><option>Office/Accounting Manager</option><option>Parts - Internal Liaison/Back Counter</option><option>Parts - Retail</option><option>Parts - Wholesale</option><option>Parts Cashier</option><option>Parts Inventory Clerk</option><option>Parts Manager</option><option>Payroll Clerk</option><option>Receptionist</option><option>Rental Billing</option><option>Rental Counter Representative</option><option>Rental Inventory Clerk</option><option>Rental Manager</option><option>Rental Reservationist</option><option>Sales Administrator</option><option>Sales Consultant</option><option>Sales Manager - New</option><option>Service Advisor</option><option>Service Cashier</option><option>Service Dispatcher</option><option>Service Manager</option><option>Service Technician/Shop Foreman</option><option>Service/Warranty Administrator</option><option>System Administrator</option></select>
+            </div>
+            <div class="field">
+              <label>Additional Job Role 3</label>
+              <select id="id_role4" name="id_role4"><option value="">None</option><option>Accounts Payable</option><option>Accounts Receivable</option><option>General Manager</option><option>Parts Manager</option><option>Sales Manager - New</option><option>Service Advisor</option><option>Service Manager</option><option>System Administrator</option></select>
+            </div>
+            <div class="field">
+              <label>Additional Job Role 4</label>
+              <select id="id_role5" name="id_role5"><option value="">None</option><option>Accounts Payable</option><option>Accounts Receivable</option><option>General Manager</option><option>Parts Manager</option><option>Sales Manager - New</option><option>Service Advisor</option><option>Service Manager</option><option>System Administrator</option></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ERP Roles -->
+        <div id="erp-roles-block" style="display:none">
+          <div class="info-note erp" style="margin-bottom:16px">
+            <span class="icon">⚙️</span>
+            <span>ERP roles follow a <strong>Module + Level</strong> pattern (e.g. Equipment Management, Parts User). Select the primary role and any additional roles that apply.</span>
+          </div>
+          <div class="grid-2">
+            <div class="field full">
+              <label>Primary Job Role <span class="req">*</span></label>
+              <select id="primaryRole_erp" name="primaryRole_erp">
+                <option value="">Select primary role...</option>
+                <option>ERP Equipment Management</option>
+                <option>ERP Equipment User</option>
+                <option>ERP Parts Management</option>
+                <option>ERP Parts User</option>
+                <option>ERP Service Management</option>
+                <option>ERP Service User</option>
+                <option>ERP Finance Management</option>
+                <option>ERP Finance User</option>
+                <option>ERP Rental Management</option>
+                <option>ERP Rental User</option>
+                <option>ERP Systems Administrator and IT</option>
+              </select>
+              <div class="error-msg" id="err-primaryRole_erp">Primary job role is required.</div>
+            </div>
+            <div class="field">
+              <label>Additional Job Role 1</label>
+              <select id="erp_role2" name="erp_role2"><option value="">None</option><option>ERP Equipment Management</option><option>ERP Equipment User</option><option>ERP Parts Management</option><option>ERP Parts User</option><option>ERP Service Management</option><option>ERP Service User</option><option>ERP Finance Management</option><option>ERP Finance User</option><option>ERP Rental Management</option><option>ERP Rental User</option><option>ERP Systems Administrator and IT</option></select>
+            </div>
+            <div class="field">
+              <label>Additional Job Role 2</label>
+              <select id="erp_role3" name="erp_role3"><option value="">None</option><option>ERP Equipment Management</option><option>ERP Equipment User</option><option>ERP Parts Management</option><option>ERP Parts User</option><option>ERP Service Management</option><option>ERP Service User</option><option>ERP Finance Management</option><option>ERP Finance User</option><option>ERP Rental Management</option><option>ERP Rental User</option><option>ERP Systems Administrator and IT</option></select>
+            </div>
+            <div class="field">
+              <label>Additional Job Role 3</label>
+              <select id="erp_role4" name="erp_role4"><option value="">None</option><option>ERP Equipment Management</option><option>ERP Equipment User</option><option>ERP Parts Management</option><option>ERP Parts User</option><option>ERP Service Management</option><option>ERP Service User</option><option>ERP Finance Management</option><option>ERP Finance User</option><option>ERP Rental Management</option><option>ERP Rental User</option><option>ERP Systems Administrator and IT</option></select>
+            </div>
+            <div class="field">
+              <label>Additional Job Role 4</label>
+              <select id="erp_role5" name="erp_role5"><option value="">None</option><option>ERP Equipment Management</option><option>ERP Equipment User</option><option>ERP Parts Management</option><option>ERP Parts User</option><option>ERP Service Management</option><option>ERP Service User</option><option>ERP Finance Management</option><option>ERP Finance User</option><option>ERP Rental Management</option><option>ERP Rental User</option><option>ERP Systems Administrator and IT</option></select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ SECTION 5: Products — IntelliDealer only ══ -->
+    <div class="form-card" id="products-card" style="display:none">
+      <div class="section-header">
+        <div class="section-icon">📦</div>
+        <div>
+          <div class="section-title">Products Purchased</div>
+          <div class="section-desc">Select all IntelliDealer add-on products this user should have access to</div>
+        </div>
+        <span class="sys-badge id">IntelliDealer</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <div class="field-hint" style="margin-bottom:10px">Only select products your dealership has purchased in addition to the base IntelliDealer system</div>
+          <div class="checkbox-grid">
+            <label class="check-item"><input type="checkbox" name="products" value="ITD"><div><div class="check-code">ITD</div><div class="check-label">IntelliDealer</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="FXA"><div><div class="check-code">FXA</div><div class="check-label">Fixed Assets</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="SAM"><div><div class="check-code">SAM</div><div class="check-label">Service Agreement Mgmt</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="WIN"><div><div class="check-code">WIN</div><div class="check-label">Wireless Inventory</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="IDM"><div><div class="check-code">IDM</div><div class="check-label">ID Mobile Access</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="MYD"><div><div class="check-code">MYD</div><div class="check-label">MyDealer</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="TXC"><div><div class="check-code">TXC</div><div class="check-label">Text Connect</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="ECR"><div><div class="check-code">ECR</div><div class="check-label">Elead CRM</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="VES"><div><div class="check-code">VES</div><div class="check-label">VESign</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="PRP"><div><div class="check-code">PRP</div><div class="check-label">Payroll Plus</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="PPY"><div><div class="check-code">PPY</div><div class="check-label">Positive Pay</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="EAB"><div><div class="check-code">EAB</div><div class="check-label">Elead Audience Builder</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="EDK"><div><div class="check-code">EDK</div><div class="check-label">Elead Desking</div></div></label>
+            <label class="check-item"><input type="checkbox" name="products" value="ETX"><div><div class="check-code">ETX</div><div class="check-label">Elead Text</div></div></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION 6: Final Details ══ -->
+    <div class="form-card">
+      <div class="section-header">
+        <div class="section-icon">✅</div>
+        <div>
+          <div class="section-title">Final Details</div>
+          <div class="section-desc">CMF reference number (if applicable)</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="field" style="max-width:360px">
+          <label>CMF Number</label>
+          <div class="field-hint">Customer Master File reference number</div>
+          <input type="text" id="cmfNumber" name="cmfNumber" placeholder="e.g. 76193001">
+        </div>
+        <div class="info-note" style="margin-top:16px">
+          <span class="icon">ℹ️</span>
+          <span><strong>Imported User</strong> and <strong>Access to Product Catalog</strong> are automatically set to <strong>Yes</strong> on all submissions.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-section">
+      <div class="submit-note">Fields marked <strong>*</strong> are required. Data is used solely to create Center for Learning accounts.</div>
+      <button type="submit" class="btn-submit">
+        <span>Submit Registration</span>
+        <span>→</span>
+      </button>
+    </div>
+
+  </form>
+</div>
+
+<!-- Success Modal -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+    <h2>Registration Submitted!</h2>
+    <p>Thank you. Your new user registration has been received and will be processed. The user will receive their login credentials shortly.</p>
+    <button class="btn-close" onclick="document.getElementById('successOverlay').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<script>
+  var currentSystem = '';
+
+  function selectSystem(sys) {
+    currentSystem = sys;
+    document.getElementById('systemType').value = sys;
+    document.getElementById('sys-note').classList.remove('show');
+
+    // Update button styles
+    var btnId = document.getElementById('btn-id');
+    var btnErp = document.getElementById('btn-erp');
+    btnId.className = 'system-btn' + (sys === 'id' ? ' selected-id' : '');
+    btnErp.className = 'system-btn' + (sys === 'erp' ? ' selected-erp' : '');
+
+    // Show/hide role blocks
+    document.getElementById('roles-placeholder').style.display = 'none';
+    document.getElementById('id-roles-block').style.display = sys === 'id' ? 'block' : 'none';
+    document.getElementById('erp-roles-block').style.display = sys === 'erp' ? 'block' : 'none';
+
+    // Show/hide role badges
+    document.getElementById('roles-badge-id').style.display = sys === 'id' ? 'inline-flex' : 'none';
+    document.getElementById('roles-badge-erp').style.display = sys === 'erp' ? 'inline-flex' : 'none';
+
+    // Update roles desc
+    var desc = sys === 'id'
+      ? 'IntelliDealer roles — primary required, up to 4 additional'
+      : 'ERP module roles — primary required, up to 4 additional';
+    document.getElementById('roles-desc').textContent = desc;
+
+    // Products section: only for IntelliDealer
+    document.getElementById('products-card').style.display = sys === 'id' ? 'block' : 'none';
+
+    updateProgress();
+  }
+
+  // Progress tracker
+  function updateProgress() {
+    var checks = ['username', 'language', 'dealershipName', 'country'];
+    var roleOk = currentSystem === 'id'
+      ? document.getElementById('primaryRole_id').value !== ''
+      : currentSystem === 'erp'
+        ? document.getElementById('primaryRole_erp').value !== ''
+        : false;
+    var filled = 0;
+    checks.forEach(function(id, i) {
+      var el = document.getElementById(id);
+      if (el && el.value.trim()) {
+        filled = i + 1;
+        document.getElementById('ps' + (i+1)).classList.add('done');
+        document.getElementById('ps' + (i+1)).classList.remove('active');
+      } else {
+        document.getElementById('ps' + (i+1)).classList.remove('done');
+        if (i === filled) document.getElementById('ps' + (i+1)).classList.add('active');
+        else document.getElementById('ps' + (i+1)).classList.remove('active');
+      }
+    });
+    // Steps 5 and 6: roles + system
+    if (roleOk) {
+      document.getElementById('ps5').classList.add('done');
+      document.getElementById('ps5').classList.remove('active');
+    } else {
+      document.getElementById('ps5').classList.remove('done');
+    }
+    if (currentSystem) {
+      document.getElementById('ps6').classList.add('done');
+      document.getElementById('ps6').classList.remove('active');
+    } else {
+      document.getElementById('ps6').classList.remove('done');
+    }
+    document.getElementById('progress-label').textContent = 'Step ' + Math.min(filled + 1, 6) + ' of 6';
+  }
+  document.querySelectorAll('input,select').forEach(function(el) {
+    el.addEventListener('change', updateProgress);
+  });
+
+  // Required fields for validation
+  var baseRequired = [
+    {id:'username', type:'email', msg:'Please enter a valid email.'},
+    {id:'firstName', type:'text', msg:'First name is required.'},
+    {id:'lastName', type:'text', msg:'Last name is required.'},
+    {id:'email', type:'email', msg:'Please enter a valid email.'},
+    {id:'managerEmail', type:'email', msg:'Manager email is required.'},
+    {id:'language', type:'select', msg:'Please select a language.'},
+    {id:'level', type:'select', msg:'Please select a level.'},
+    {id:'dealershipName', type:'text', msg:'Dealership name is required.'},
+    {id:'streetAddress', type:'text', msg:'Street address is required.'},
+    {id:'country', type:'select', msg:'Please select a country.'},
+    {id:'timezone', type:'select', msg:'Please select a time zone.'},
+  ];
+
+  function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Must select system
+    if (!currentSystem) {
+      document.getElementById('sys-note').classList.add('show');
+      document.getElementById('btn-id').scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    var valid = true;
+
+    // Validate base fields
+    baseRequired.forEach(function(f) {
+      var el = document.getElementById(f.id);
+      var err = document.getElementById('err-' + f.id);
+      if (!el) return;
+      var v = el.value.trim();
+      var ok = v !== '';
+      if (ok && f.type === 'email') ok = validateEmail(v);
+      if (!ok) {
+        el.classList.add('invalid');
+        if (err) { err.textContent = f.msg; err.classList.add('show'); }
+        valid = false;
+      } else {
+        el.classList.remove('invalid');
+        if (err) err.classList.remove('show');
+      }
+    });
+
+    // Validate system-specific primary role
+    var roleField = currentSystem === 'id' ? 'primaryRole_id' : 'primaryRole_erp';
+    var roleEl = document.getElementById(roleField);
+    var roleErr = document.getElementById('err-' + roleField);
+    if (!roleEl.value) {
+      roleEl.classList.add('invalid');
+      if (roleErr) { roleErr.classList.add('show'); }
+      valid = false;
+    } else {
+      roleEl.classList.remove('invalid');
+      if (roleErr) roleErr.classList.remove('show');
+    }
+
+    if (valid) {
+      document.getElementById('successOverlay').classList.add('show');
+    } else {
+      document.querySelector('.invalid')?.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+
+  // Clear validation on input
+  document.querySelectorAll('input,select').forEach(function(el) {
+    el.addEventListener('input', function() {
+      el.classList.remove('invalid');
+      var err = document.getElementById('err-' + el.id);
+      if (err) err.classList.remove('show');
+    });
+  });
+</script>
+</body>
+</html>
